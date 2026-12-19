@@ -4,8 +4,8 @@ from dataclasses import dataclass
 class BBox:
 
     x1: float
-    x2: float
     y1: float
+    x2: float
     y2: float
 
     def __post_init__(self):
