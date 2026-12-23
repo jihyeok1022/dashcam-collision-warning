@@ -1,4 +1,5 @@
-from src.geometry.boxes import iou_single, iou_matrix
+import numpy as np
+from src.geometry.boxes import iou_single, iou_matrix, iou_matrix_np
 import pytest
 
 
@@ -27,3 +28,22 @@ def test_matrix():
     assert len(m) == 2 and all(len(row) == 3 for row in m)
     assert m[0] == pytest.approx([1/7, 1.0, 0])
     assert m[1] == [0, 0, 1.0]
+
+
+
+def test_iou_matrix_np_known_values():
+    a = np.array([[0, 0, 10, 10], [20, 20, 30, 30]])
+    b = np.array([[5, 5, 15, 15]])
+    expected = np.array([[25 / 175], [0.0]])
+
+    result = iou_matrix_np(a, b)
+
+    assert result.shape == (2, 1)
+    assert np.allclose(result, expected)
+
+
+def test_iou_matrix_np_matches_loop_version():
+    a = np.array([[0, 0, 10, 10], [20, 20, 30, 30], [8, 12, 22, 24]])
+    b = np.array([[5, 5, 15, 15], [18, 16, 28, 28]])
+
+    assert np.allclose(iou_matrix_np(a, b), np.array(iou_matrix(a, b)))
